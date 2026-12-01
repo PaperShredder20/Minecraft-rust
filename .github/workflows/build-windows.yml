@@ -1,4 +1,4 @@
-name: Build Horizon Windows
+name: Build Horizon Launcher
 
 on:
   workflow_dispatch:
@@ -24,12 +24,12 @@ jobs:
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@stable
 
-      - name: Build horizon-mod-port
-        run: cargo build --release -p horizon-mod-port
+      - name: Build horizon-launcher
+        run: cargo build --release --manifest-path launcher/Cargo.toml
 
       - name: Upload Windows Executables
         uses: actions/upload-artifact@v4
         with:
-          name: horizon-mod-port-exe
+          name: horizon-launcher-exe
           path: |
-            target/release/horizon-mod-port.exe
+            launcher/target/release/*.exe
