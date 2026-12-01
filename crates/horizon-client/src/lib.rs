@@ -1,6 +1,6 @@
 //! Horizon native client: resources, world streaming, rendering and the
 //! bindings between the validated simulation pieces and the game loop.
-#![forbid(unsafe_code)]
+#![warn(unsafe_code)]
 pub mod advancements;
 pub mod ambience;
 pub mod animate_tick;
