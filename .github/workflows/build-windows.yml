@@ -24,13 +24,12 @@ jobs:
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@stable
 
-      - name: Build horizon-prepare and horizon-client
-        run: cargo build --release -p horizon-prepare -p horizon-client
+      - name: Build horizon-mod-port
+        run: cargo build --release -p horizon-mod-port
 
       - name: Upload Windows Executables
         uses: actions/upload-artifact@v4
         with:
-          name: horizon-windows-exe
+          name: horizon-mod-port-exe
           path: |
-            target/release/horizon-prepare.exe
-            target/release/horizon-client.exe
+            target/release/horizon-mod-port.exe
